@@ -1,0 +1,82 @@
+{
+  "name": "fxstudiopro",
+  "version": "1.0.0",
+  "description": "AI video effects for EDIUS workflows",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/select.test.js",
+    "dist": "electron-builder --win --x64 --dir && makensis build/installer.nsi"
+  },
+  "author": "FX Studio",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "onnxruntime-node": "^1.22.0"
+  },
+  "devDependencies": {
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "FX Studio Pro",
+  "build": {
+    "appId": "com.fxstudio.pro",
+    "productName": "FX Studio Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!node_modules/onnxruntime-node/bin/napi-v*/{linux,darwin}/**",
+      "!node_modules/onnxruntime-node/bin/napi-v*/win32/arm64/**",
+      "!node_modules/onnxruntime-web/**"
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "src/main/**"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/win",
+        "to": "ffmpeg"
+      },
+      {
+        "from": "models/rvm.onnx",
+        "to": "models/rvm.onnx"
+      },
+      {
+        "from": "docs",
+        "to": "docs"
+      },
+      {
+        "from": "LICENSES.txt",
+        "to": "LICENSES.txt"
+      },
+      {
+        "from": "bin/vcrt",
+        "to": "app.asar.unpacked/node_modules/onnxruntime-node/bin/napi-v6/win32/x64"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "npmRebuild": false,
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "FX Studio Pro",
+      "artifactName": "FXStudioPro-Setup-${version}.exe"
+    },
+    "extraFiles": [
+      {
+        "from": "bin/vcrt",
+        "to": "."
+      }
+    ]
+  }
+}
